@@ -31,7 +31,7 @@ public class SecurityConfig {
 
                         // Everything else needs authentication
                         .anyRequest().authenticated())
-                
+
                 // use standard login page
                 .formLogin(Customizer.withDefaults())
 
@@ -56,12 +56,12 @@ public class SecurityConfig {
     @Bean
     public UserDetailsService userDeatilsService(PasswordEncoder encoder) {
 
-        String password = encoder.encode("password");
+        String password = encoder.encode("SecurePassword123!");
 
         // login for the user
         UserDetails user = User.builder().username("user").password(password).roles("USER").build();
 
-        //login for the admin
+        // login for the admin
         UserDetails admin = User.builder()
                 .username("admin").password(password).roles("ADMIN", "USER").build();
 
