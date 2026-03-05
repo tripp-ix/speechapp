@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head>
+    <title>Speech Library App</title>
+    <link rel="stylesheet" th:href="@{/styles.css}" />
+  </head>
+
+  <body>
+
+    <!-- Login Status -->
+     <div style="position:absolute; top:10px; right:20px;">
+
+      <!-- Not logged in -->
+       <span sec:authorize="!isAuthenticated()">
+        Not logged in | 
+        <a th:href="@{/login}">Login</a>
+       </span>
+
+       <!-- Logged in -->
+        <span sec:authorize="isAuthenticated()">
+          <strong th:inline="text">Hello <span th:remove="tag" sec:authentication = "name"></span>!</strong>
+          (
+            <span sec:authorize="hasRole('ADMIN')">Admin</span>
+            <span sec:authorize="hasRole('USER') and !hasRole('ADMIN')">User</span>
+          )
+          |
+          <a th:href="@{/logout}">Logout</a>
+        </span>
+     </div>
+
+    <nav class="link-container-left">
+      <a th:href="@{/}">Home</a>
+      <a th:href="@{/speeches}">Table of Contents</a>
+    </nav>
+
+    <h2 th:text="${speech.title}"></h2>
+
+    <p><h3>Speaker:</h3>
+    <span th:text="${speech.speaker}"></span>
+    </p>
+
+    <p><h3>Date:</h3>
+    <span th:text="${speech.date}"></span>
+    </p>
+
+    <p><h3>Topic:</h3>
+    <span th:text="${speech.type}"></span>
+    </p>
+
+    <!-- audio -->
+    <div th:if="${speech.audioFileName != null}">
+      <audio controls>
+        <source th:src="@{'/audio/' + ${speech.audioFileName}}"
+                type="audio/mpeg">
+        Audio error.
+      </audio>
+    </div>
+
+    <hr>
+
+    <p th:text="${speech.content}"></p>
+
+  </body>
+  </html>

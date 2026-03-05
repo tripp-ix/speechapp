@@ -1,0 +1,17 @@
+{
+	"name": "Speech App Dev Container",
+
+	"image": "mcr.microsoft.com/devcontainers/java:1-17-bookworm",
+
+	"features": {
+		"ghcr.io/devcontainers/features/java:1": {
+			"version": "none",
+			"installMaven": "true",
+			"installGradle": "false"
+		}
+	},
+
+	"forwardPorts": [8080],
+
+	"postCreateCommand": "./mvnw clean install"
+}

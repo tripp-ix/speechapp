@@ -1,0 +1,72 @@
+div.ingredient-group:nth-child(odd) {
+	float: left;
+	padding-right: 20px;
+}
+
+div.ingredient-group:nth-child(even) {
+    float: left;
+	padding-right: 0;
+}
+
+div.ingredient-group {
+	width: 50%;
+}
+
+.grid:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+*, *:after, *:before {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+span.validationError {
+	color: red;
+}
+
+/* link container for the home and table of contents request links */
+.link-container-left {
+    display: flex;
+    gap: 20px;
+}
+
+/* link container for the toc sorting */
+.link-container-center {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* table of contents display */
+.toc-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 25px;
+}
+
+/* toc item display */
+.toc-item{
+  width: 60%;
+  padding: 15 px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* make title bold */
+.toc-title {
+  font-weight: bold;
+}
+
+/* make everything else appear under title */
+.toc-other {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}

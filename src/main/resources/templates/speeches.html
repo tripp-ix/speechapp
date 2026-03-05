@@ -1,0 +1,81 @@
+<!-- tag::allButValidation[] -->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+  <head>
+    <title>Speech Library App</title>
+    <link rel="stylesheet" th:href="@{/styles.css}" />
+  </head>
+
+  <body>
+
+    <!-- Login Status -->
+     <div style="position:absolute; top:10px; right:20px;">
+
+      <!-- Not logged in -->
+       <span sec:authorize="!isAuthenticated()">
+        Not logged in | 
+        <a th:href="@{/login}">Login</a>
+       </span>
+
+       <!-- Logged in -->
+        <span sec:authorize="isAuthenticated()">
+          <strong th:inline="text">Hello <span th:remove="tag" sec:authentication = "name"></span>!</strong>
+          (
+            <span sec:authorize="hasRole('ADMIN')">Admin</span>
+            <span sec:authorize="hasRole('USER') and !hasRole('ADMIN')">User</span>
+          )
+          |
+          <a th:href="@{/logout}">Logout</a>
+        </span>
+     </div>
+
+    <a th:href="@{/}">Home</a>
+
+    <h1 style="text-align:center;"> Speech Table of Contents </h1>
+
+    <h4 style = "text-align:center;">Sort By:</h4>
+
+    <nav class="link-container-center">
+      <a th:href="@{/speeches(sort='title')}">Title</a>
+      <a th:href="@{/speeches(sort='speaker')}">Speaker</a>
+      <a th:href="@{/speeches(sort='type')}">Type</a>
+      <a th:href="@{/speeches(sort='date')}">Date</a>
+    </nav>
+
+    <!-- search bar -->
+    <div sec:authorize="isAuthenticated()" style="text-align:center; margin-top:20px; margin-bottom:20px;">
+      <form method="get" th:action="@{/speeches}">
+        <input type = "text" name="keyword" th:value="${param.keyword}" 
+               placeholder="Search by title, speaker, topic, or date (YYYY-MM-DD)" 
+               style="width:350px; padding:6px;" />
+        <br/>
+        <button type="submit" style="margin-top:8px; padding:6px 12px;">
+          Search
+        </button>
+        <a th:href="@{/speeches}" style="margin-left:10px;">Clear</a>
+      </form>
+    </div>
+
+    <hr>
+
+    <!-- Show list of speeches by title, speaker, and date -->
+    <div class="toc-container">
+      <div th:each="speech : ${speeches}" class="toc-item">
+        <a th:href="@{'/speeches/' + ${speech.id}}" class="toc-title" th:text="${speech.title}"></a>
+        <div class="toc-other">
+          <span th:text="${speech.speaker}"></span>
+          <span th:text="${speech.date}"></span>
+          <span th:text="${speech.type}"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- no speeches found message -->
+     <div th:if="${#lists.isEmpty(speeches)}" style="text-align:center;">
+      <p>No speeches found.</p>
+     </div>
+
+  </body>
+  </html>
