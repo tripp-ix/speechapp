@@ -14,7 +14,6 @@ import com.trippix.speechapp.data.SpeechRepository;
 import com.trippix.speechapp.model.Speech;
 
 @Controller
-@RequestMapping("/speeches")
 public class SpeechController {
 
     private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(SpeechController.class);
@@ -36,45 +35,48 @@ public class SpeechController {
 
         return speeches;
     }
-    
+
     // table of contents page + sort + search bar
-    @GetMapping
+    @GetMapping("/")
     public String showSpeeches(@RequestParam(required = false) String keyword,
-                               @RequestParam(required = false) String sort,
-                                Model model) {
+            @RequestParam(required = false) String sort,
+            @RequestParam(required = false) String direction,
+            Model model) {
 
         List<Speech> speeches = new ArrayList<>();
 
         // search functionality
-        if(keyword != null && !keyword.isEmpty()){
-            
+        if (keyword != null && !keyword.isEmpty()) {
+
             // search for type
-            try{
+            try {
                 String normalized = keyword.trim().replace(" ", "_").toUpperCase();
                 Speech.Type type = Speech.Type.valueOf(normalized);
                 speeches.addAll(speechRepo.findByType(type));
-            } catch (IllegalArgumentException e) {}
+            } catch (IllegalArgumentException e) {
+            }
 
             // search for date
             try {
                 LocalDate date = LocalDate.parse(keyword);
                 speeches.addAll(speechRepo.findByDate(date));
-            } catch (Exception ignored) {}
-                
+            } catch (Exception ignored) {
+            }
+
             // search for name
             speeches.addAll(speechRepo.findBySpeaker(keyword));
 
             // search for speaker
             speeches.addAll(speechRepo.findByTitle(keyword));
 
-        // add everything if nothing is found
+            // add everything if keyword is null
         } else {
             speechRepo.findAll().forEach(i -> speeches.add(i));
         }
 
         // sort functionality
         if (sort != null) {
-            switch(sort){
+            switch (sort) {
                 case "title":
                     speeches.sort(Comparator.comparing(Speech::getTitle));
                     break;
@@ -88,7 +90,12 @@ public class SpeechController {
                     break;
 
                 case "date":
-                    speeches.sort(Comparator.comparing(Speech::getDate));
+                    if ("desc".equalsIgnoreCase(direction)) {
+                        speeches.sort(Comparator.comparing(Speech::getDate).reversed());
+                    } else {
+                        speeches.sort(Comparator.comparing(Speech::getDate));
+                    }
+
                     break;
 
                 default:
@@ -104,7 +111,7 @@ public class SpeechController {
     }
 
     // Show the speech page by the speeches id
-    @GetMapping("/{id}")
+    @GetMapping("/speeches/{id}")
     public String showSpeech(@PathVariable Long id, Model model) {
 
         Speech speech = speechRepo.findById(id).orElse(null);

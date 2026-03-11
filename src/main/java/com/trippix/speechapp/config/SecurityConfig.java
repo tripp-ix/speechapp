@@ -27,7 +27,9 @@ public class SecurityConfig {
                         .requestMatchers("/h2-console/**").permitAll()
 
                         // Access to public pages
-                        .requestMatchers("/", "/speeches", "/speeches/*").permitAll()
+                        .requestMatchers("/", "/speeches/**").permitAll()
+
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
 
                         // Everything else needs authentication
                         .anyRequest().authenticated())

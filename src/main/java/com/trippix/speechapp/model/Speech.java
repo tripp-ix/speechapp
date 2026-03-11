@@ -13,7 +13,7 @@ import jakarta.persistence.EnumType;
 public class Speech {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String title;
@@ -24,6 +24,7 @@ public class Speech {
 
     private LocalDate date;
     private String audioFileName;
+    
     private boolean hasAudio;
 
     @Column(length = 1000000)
@@ -53,6 +54,10 @@ public class Speech {
 
     public Long getId() {
         return id;
+    }
+
+    public void setId(Long id){
+        this.id = id;
     }
 
     public String getTitle() {
