@@ -1,6 +1,7 @@
 package com.trippix.speechapp.model;
 
 import java.time.LocalDate;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -23,8 +24,9 @@ public class Speech {
     private Type type;
 
     private LocalDate date;
+
     private String audioFileName;
-    
+
     private boolean hasAudio;
 
     @Column(length = 1000000)
@@ -56,7 +58,7 @@ public class Speech {
         return id;
     }
 
-    public void setId(Long id){
+    public void setId(Long id) {
         this.id = id;
     }
 

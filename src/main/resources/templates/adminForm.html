@@ -1,40 +1,46 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <title>Admin Speech Form</title>
-    </head>
-    <body>
-        <a th:href="@{/}">Back</a>
 
-        <h2 th:text="${speech.id == null} ? 'Add Speech' : 'Edit Speech'"></h2>
+<head>
+    <title>Admin Speech Form</title>
+</head>
 
-        <form th:action="@{/admin/save}" th:object="${speech}" method="post" enctype="multipart/form-data">
+<body>
+    <a th:href="@{/}">Back</a>
 
-            <input type="hidden" th:field="*{id}" />
+    <h2 th:text="${speech.id == null} ? 'Add Speech' : 'Edit Speech'"></h2>
 
-            Title:
-            <input type="text" th:field="*{title}" required /><br/>
+    <form th:action="@{/admin/save}" th:object="${speech}" method="post" enctype="multipart/form-data">
 
-            Speaker:
-            <input type="text" th:field="*{speaker}" required /><br />
+        <input type="hidden" th:field="*{id}" />
 
-            Date:
-            <input type="text" th:field="*{date}" required /><br/>
+        Title:
+        <input type="text" th:field="*{title}" required /><br />
 
-            Type:
-            <select th:field="*{type}">
-                <option th:each="t : ${T(com.trippix.speechapp.model.Speech.Type).values()}"
-                        th:value="${t}"
-                        th:text="${t}">
-                    </option>
-            </select><br/>
+        Speaker:
+        <input type="text" th:field="*{speaker}" required /><br />
 
-            Content:
-            <textarea th:field="*{content}" rows="10" cols="50"></textarea><br/>
+        Date:
+        <input type="text" th:field="*{date}" required /><br />
 
-            <button type="submit">Save</button>
-        </form>
+        Type:
+        <select th:field="*{type}">
+            <option th:each="t : ${T(com.trippix.speechapp.model.Speech.Type).values()}" th:value="${t}" th:text="${t}">
+            </option>
+        </select><br />
 
-        
-    </body>
+        <div class="form-group">
+            <label>Audio File Name</label>
+            <input type="text" th:field="*{audioFileName}" placeholder="speech.mp3">
+        </div>
+
+        Content:
+        <textarea th:field="*{content}" rows="10" cols="50"></textarea><br />
+
+        <button type="submit">Save</button>
+    </form>
+
+
+</body>
+
 </html>

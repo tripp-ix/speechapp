@@ -16,7 +16,7 @@ public class AdminSpeechController {
 
     private final SpeechRepository speechRepo;
 
-    public AdminSpeechController(SpeechRepository speechRepo){
+    public AdminSpeechController(SpeechRepository speechRepo) {
         this.speechRepo = speechRepo;
     }
 
@@ -29,7 +29,13 @@ public class AdminSpeechController {
 
     // save the add or edit
     @PostMapping("/save")
-    public String saveSpeech(@ModelAttribute Speech speech){
+    public String saveSpeech(@ModelAttribute Speech speech) {
+
+        // If admin leaves audio field blank, remove audio
+        if (speech.getAudioFileName() != null && speech.getAudioFileName().isBlank()) {
+            speech.setAudioFileName(null);
+        }
+
         speechRepo.save(speech);
 
         return "redirect:/";
@@ -37,10 +43,10 @@ public class AdminSpeechController {
 
     // edit
     @GetMapping("/edit/{id}")
-    public String editSpeech(@PathVariable Long id, Model model){
-        
+    public String editSpeech(@PathVariable Long id, Model model) {
+
         Speech speech = speechRepo.findById(id).orElse(null);
-        if(speech == null){
+        if (speech == null) {
             return "redirect:/";
         }
 
@@ -50,7 +56,7 @@ public class AdminSpeechController {
 
     // delete
     @GetMapping("/delete/{id}")
-    public String deleteSpeech(@PathVariable Long id){
+    public String deleteSpeech(@PathVariable Long id) {
         speechRepo.deleteById(id);
         return "redirect:/";
     }

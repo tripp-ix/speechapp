@@ -1,6 +1,7 @@
 package com.trippix.speechapp.data;
 
 import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import java.time.LocalDate;
 import java.util.List;
@@ -8,7 +9,7 @@ import java.util.List;
 import com.trippix.speechapp.model.Speech;
 
 @Repository
-public interface SpeechRepository extends CrudRepository<Speech, Long> {
+public interface SpeechRepository extends JpaRepository<Speech, Long> {
     // search by the title
     List<Speech> findByTitle(String keyword);
 
